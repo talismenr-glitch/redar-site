@@ -25,6 +25,7 @@
   nav a:hover{color:var(--text)}
   .btn{display:inline-block;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;text-decoration:none;padding:13px 28px;border-radius:10px;font-weight:600;border:none;cursor:pointer;font-size:16px}
   .btn:hover{opacity:.9}
+  .btn:disabled{opacity:.6;cursor:default}
   .hero{padding:90px 0 70px;text-align:center;background:radial-gradient(600px 300px at 50% 0%,rgba(79,141,255,.15),transparent)}
   .hero h1{font-size:44px;line-height:1.15;max-width:800px;margin:0 auto 18px}
   .hero p{color:var(--muted);font-size:19px;max-width:640px;margin:0 auto 32px}
@@ -60,6 +61,9 @@
   input,select,textarea{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:12px;color:var(--text);font-size:15px;font-family:inherit}
   input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
   form .btn{width:100%;margin-top:20px}
+  .form-status{display:none;margin-top:16px;padding:12px 16px;border-radius:8px;font-size:15px;text-align:center}
+  .form-status.ok{display:block;background:rgba(62,207,142,.12);border:1px solid var(--green);color:var(--green)}
+  .form-status.err{display:block;background:rgba(255,107,107,.12);border:1px solid #ff6b6b;color:#ff6b6b}
   footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-size:14px}
   footer a{color:var(--accent);text-decoration:none}
   .contact-box{display:flex;gap:40px;flex-wrap:wrap;justify-content:center;text-align:center;margin-bottom:20px}
@@ -192,7 +196,7 @@
     <h2 style="text-align:center">Оставить заявку</h2>
     <p class="sub" style="margin:0 auto 36px;text-align:center">Опишите задачу — отвечу в течение рабочего дня.</p>
 
-    <form method="POST" action="https://formsubmit.co/talismenr@gmail.com">
+    <form id="zayavka-form">
       <label for="name">Ваше имя *</label>
       <input id="name" name="name" required placeholder="Иван Петров">
       <label for="contact">Телефон или Telegram *</label>
@@ -208,11 +212,9 @@
       </select>
       <label for="msg">Коротко о задаче</label>
       <textarea id="msg" name="msg" rows="4" placeholder="Например: нужна репутация компании в интернете, следить за отзывами на картах"></textarea>
-      <input type="hidden" name="_subject" value="Заявка с сайта Радар.Мониторинг">
-      <input type="hidden" name="_captcha" value="false">
       <input type="text" name="_honey" style="display:none">
-      <input type="hidden" name="_next" value="">
       <button class="btn" type="submit">Отправить заявку</button>
+      <div class="form-status" id="form-status"></div>
     </form>
 
     <p style="text-align:center;margin-top:18px;color:var(--muted);font-size:14px">
@@ -233,10 +235,48 @@
 </footer>
 
 <script>
-document.querySelector('form').addEventListener('submit', function () {
-  // После отправки FormSubmit покажет страницу-подтверждение
-  this.querySelector('button').textContent = 'Отправляем...';
-});
+(function () {
+  var form = document.getElementById('zayavka-form');
+  var btn = form.querySelector('button[type="submit"]');
+  var status = document.getElementById('form-status');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    if (form.querySelector('[name="_honey"]').value) return; // бот — молча игнорируем
+
+    var data = new FormData(form);
+    data.append('_subject', 'Заявка с сайта Радар.Мониторинг');
+    data.append('_template', 'table');
+    data.append('_captcha', 'false');
+
+    btn.disabled = true;
+    btn.textContent = 'Отправляем...';
+    status.className = 'form-status';
+
+    fetch('https://formsubmit.co/ajax/talismenr@gmail.com', {
+      method: 'POST',
+      body: data
+    })
+    .then(function (res) {
+      if (!res.ok) throw new Error('Ошибка отправки');
+      return res.json();
+    })
+    .then(function () {
+      status.className = 'form-status ok';
+      status.textContent = 'Заявка отправлена! Отвечу в течение рабочего дня.';
+      form.reset();
+      btn.textContent = 'Отправить заявку';
+      btn.disabled = false;
+    })
+    .catch(function () {
+      status.className = 'form-status err';
+      status.textContent = 'Не получилось отправить. Напишите на talismenr@gmail.com — отвечу лично.';
+      btn.textContent = 'Отправить заявку';
+      btn.disabled = false;
+    });
+  });
+})();
 </script>
 
 </body>
