@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Радар. Мониторинг — репутация, рынок и конкуренты под контролем</title>
+<style>
+  :root{
+    --bg:#0d1117; --bg2:#151b26; --card:#1a2130; --line:#2a3242;
+    --text:#e8edf4; --muted:#9aa7b8; --accent:#4f8dff; --accent2:#7b5cff;
+    --green:#3ecf8e; --radius:14px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:'Segoe UI',Roboto,Arial,sans-serif;line-height:1.6}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+  h2{font-size:32px;margin-bottom:12px}
+  .sub{color:var(--muted);max-width:640px;margin-bottom:36px}
+  section{padding:72px 0}
+  header{position:sticky;top:0;background:rgba(13,17,23,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:50}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-weight:700;font-size:20px;color:var(--text);text-decoration:none}
+  .logo span{color:var(--accent)}
+  nav a{color:var(--muted);text-decoration:none;margin-left:24px;font-size:15px}
+  nav a:hover{color:var(--text)}
+  .btn{display:inline-block;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;text-decoration:none;padding:13px 28px;border-radius:10px;font-weight:600;border:none;cursor:pointer;font-size:16px}
+  .btn:hover{opacity:.9}
+  .hero{padding:90px 0 70px;text-align:center;background:radial-gradient(600px 300px at 50% 0%,rgba(79,141,255,.15),transparent)}
+  .hero h1{font-size:44px;line-height:1.15;max-width:800px;margin:0 auto 18px}
+  .hero p{color:var(--muted);font-size:19px;max-width:640px;margin:0 auto 32px}
+  .stats{display:flex;gap:40px;justify-content:center;margin-top:56px;flex-wrap:wrap}
+  .stats div{text-align:center}
+  .stats b{font-size:30px;display:block;color:var(--accent)}
+  .stats span{color:var(--muted);font-size:14px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .card h3{font-size:18px;margin:12px 0 8px}
+  .card p{color:var(--muted);font-size:14.5px}
+  .ico{font-size:26px}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .step b{color:var(--accent);font-size:14px}
+  .step h3{font-size:16px;margin:8px 0 6px}
+  .step p{color:var(--muted);font-size:14px}
+  .tariffs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .tariff{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column}
+  .tariff.pop{border-color:var(--accent);position:relative}
+  .tariff .tag{position:absolute;top:-12px;left:28px;background:var(--accent);color:#fff;font-size:12px;padding:3px 12px;border-radius:20px}
+  .tariff h3{font-size:20px}
+  .price{font-size:34px;font-weight:700;margin:10px 0 4px}
+  .price span{font-size:14px;color:var(--muted);font-weight:400}
+  .tariff ul{list-style:none;margin:16px 0 24px;flex:1}
+  .tariff li{color:var(--muted);font-size:14.5px;padding:6px 0 6px 26px;position:relative}
+  .tariff li::before{content:"✓";position:absolute;left:0;color:var(--green)}
+  .faq details{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 22px;margin-bottom:12px}
+  .faq summary{cursor:pointer;font-weight:600;font-size:16px}
+  .faq p{color:var(--muted);margin-top:10px;font-size:15px}
+  form{max-width:560px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px}
+  label{display:block;font-size:14px;color:var(--muted);margin:14px 0 6px}
+  input,select,textarea{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:12px;color:var(--text);font-size:15px;font-family:inherit}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
+  form .btn{width:100%;margin-top:20px}
+  footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-size:14px}
+  footer a{color:var(--accent);text-decoration:none}
+  .contact-box{display:flex;gap:40px;flex-wrap:wrap;justify-content:center;text-align:center;margin-bottom:20px}
+  .contact-box b{display:block;color:var(--text);font-size:16px}
+  @media(max-width:860px){
+    .grid,.tariffs{grid-template-columns:1fr}
+    .steps{grid-template-columns:repeat(2,1fr)}
+    .hero h1{font-size:32px}
+    nav a{display:none}
+    h2{font-size:26px}
+  }
+  @media(max-width:520px){.steps{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#">Радар<span>.</span>Мониторинг</a>
+    <nav>
+      <a href="#uslugi">Услуги</a>
+      <a href="#kak">Как работаем</a>
+      <a href="#tarify">Тарифы</a>
+      <a href="#faq">Вопросы</a>
+      <a href="#zayavka">Заявка</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Знаете, что о вас пишут, говорят и думают — раньше, чем это увидят клиенты</h1>
+    <p>Ежедневный мониторинг СМИ, карт, отзовиков и соцсетей. Слежу за репутацией, рынком и конкурентами — а вы получаете короткие отчёты по делу.</p>
+    <a class="btn" href="#zayavka">Оставить заявку</a>
+    <div class="stats">
+      <div><b>24 часа</b><span>максимальное время реакции</span></div>
+      <div><b>40+</b><span>источников мониторинга</span></div>
+      <div><b>Еженедельно</b><span>сводные отчёты</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="uslugi">
+  <div class="wrap">
+    <h2>Что я мониторю</h2>
+    <p class="sub">Шесть направлений, которые можно взять по отдельности или пакетом.</p>
+    <div class="grid">
+      <div class="card"><div class="ico">📰</div><h3>СМИ и новости</h3><p>Упоминания компании, бренда, руководителей и продуктов в федеральных и региональных СМИ, агрегаторах новостей.</p></div>
+      <div class="card"><div class="ico">🗺️</div><h3>Карты и отзовики</h3><p>Яндекс Карты, 2ГИС, Google, Отзовик, Irecommend: отзывы, рейтинги, ответы на негатив и призывы удалить недостоверное.</p></div>
+      <div class="card"><div class="ico">🏢</div><h3>Конкуренты и рынок</h3><p>Что делают конкуренты: цены, акции, новые продукты, вакансии, публичные заявления. Сводки по рынку.</p></div>
+      <div class="card"><div class="ico">⚠️</div><h3>Риски и скандалы</h3><p>Негатив в СМИ и соцсетях, судебные базы, картотеки, санкционные списки — чтобы вы узнали о проблеме первой.</p></div>
+      <div class="card"><div class="ico">👥</div><h3>HR-репутация</h3><p>Отзывы сотрудников (Dream Job, Glassdoor), упоминания в вакансиях и телеграм-каналах. Репутация работодателя.</p></div>
+      <div class="card"><div class="ico">📊</div><h3>Аналитика и отчёты</h3><p>Динамика упоминаний, тональность, сравнение с конкурентами, прогнозы и рекомендации — простым языком.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="kak" style="background:var(--bg2)">
+  <div class="wrap">
+    <h2>Как работаем</h2>
+    <p class="sub">От заявки до первого отчёта — 2–3 дня.</p>
+    <div class="steps">
+      <div class="step"><b>01</b><h3>Знакомство</h3><p>Разбираем задачу: что мониторить, где, по каким ключевым словам и регионам.</p></div>
+      <div class="step"><b>02</b><h3>Настройка</h3><p>Собираю систему мониторинга, тестирую на вашем кейсе, показываю первые результаты.</p></div>
+      <div class="step"><b>03</b><h3>Мониторинг</h3><p>Слежу ежедневно. О критичном сообщаю в течение суток, остальное — в сводках.</p></div>
+      <div class="step"><b>04</b><h3>Отчёты</h3><p>Еженедельный отчёт: что случилось, что это значит и что с этим делать.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="tarify">
+  <div class="wrap">
+    <h2>Тарифы</h2>
+    <p class="sub">Цены — ориентир: итоговая стоимость зависит от объёма и набора источников. НДС не облагается.</p>
+    <div class="tariffs">
+      <div class="tariff">
+        <h3>Базовый</h3>
+        <div class="price">9 000 ₽<span>/мес</span></div>
+        <ul>
+          <li>Мониторинг карт и отзовиков</li>
+          <li>Основные СМИ по ключевым словам</li>
+          <li>Ежемесячная сводка</li>
+          <li>Реакция на негатив — 24 часа</li>
+        </ul>
+        <a class="btn" href="#zayavka" style="text-align:center">Выбрать</a>
+      </div>
+      <div class="tariff pop">
+        <div class="tag">Популярный</div>
+        <h3>Стандарт</h3>
+        <div class="price">24 000 ₽<span>/мес</span></div>
+        <ul>
+          <li>Всё из «Базового»</li>
+          <li>Мониторинг конкурентов и рынка</li>
+          <li>HR-репутация</li>
+          <li>Еженедельные отчёты</li>
+          <li>Срочные алерты — 3 часа</li>
+        </ul>
+        <a class="btn" href="#zayavka" style="text-align:center">Выбрать</a>
+      </div>
+      <div class="tariff">
+        <h3>Профи</h3>
+        <div class="price">от 60 000 ₽<span>/мес</span></div>
+        <ul>
+          <li>Всё из «Стандарта»</li>
+          <li>Кастомные источники и запросы</li>
+          <li>Аналитика и прогнозы</li>
+          <li>Рабочая группа связи 7 дней в неделю</li>
+          <li>Персональные рекомендации</li>
+        </ul>
+        <a class="btn" href="#zayavka" style="text-align:center">Выбрать</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="background:var(--bg2)">
+  <div class="wrap">
+    <h2>Частые вопросы</h2>
+    <p class="sub">Если не нашли свой — напишите на почту ниже.</p>
+    <details open><summary>Что мне даст мониторинг?</summary><p>Вы узнаёте о негативе, трендах и действиях конкурентов не от клиентов и не постфактум, а в первые часы. Это время, за которое можно отреагировать и не потерять деньги и репутацию.</p></details>
+    <details><summary>Откуда берёте информацию?</summary><p>Открытые источники: СМИ, агрегаторы новостей, карты и отзовики, соцсети, телеграм-каналы, судебные и государственные базы. Используется легальный открытый поиск, включая коммерческие системы мониторинга.</p></details>
+    <details><summary>Это законно?</summary><p>Да. Работа строится на открытых данных и аналитике. Мы не используем и не предлагаем нелегальные способы получения информации.</p></details>
+    <details><summary>Можно попробовать перед покупкой?</summary><p>Да, по запросу сделаю бесплатный тестовый отчёт по вашей компании за прошедший месяц.</p></details>
+    <details><summary>Как оплатить?</summary><p>Счёт на юрлицо или ИП, либо оплата физлицом по договору. Работаю официально.</p></details>
+  </div>
+</section>
+
+<section id="zayavka">
+  <div class="wrap">
+    <h2 style="text-align:center">Оставить заявку</h2>
+    <p class="sub" style="margin:0 auto 36px;text-align:center">Опишите задачу — отвечу в течение рабочего дня.</p>
+
+    <form method="POST" action="https://formsubmit.co/talismenr@gmail.com">
+      <label for="name">Ваше имя *</label>
+      <input id="name" name="name" required placeholder="Иван Петров">
+      <label for="contact">Телефон или Telegram *</label>
+      <input id="contact" name="contact" required placeholder="+7 900 000-00-00 или @username">
+      <label for="email">Email (необязательно)</label>
+      <input id="email" type="email" name="email" placeholder="you@company.ru">
+      <label for="tarif">Интересующий тариф</label>
+      <select id="tarif" name="tarif">
+        <option>Не знаю — нужна консультация</option>
+        <option>Базовый</option>
+        <option>Стандарт</option>
+        <option>Профи</option>
+      </select>
+      <label for="msg">Коротко о задаче</label>
+      <textarea id="msg" name="msg" rows="4" placeholder="Например: нужна репутация компании в интернете, следить за отзывами на картах"></textarea>
+      <input type="hidden" name="_subject" value="Заявка с сайта Радар.Мониторинг">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="text" name="_honey" style="display:none">
+      <input type="hidden" name="_next" value="">
+      <button class="btn" type="submit">Отправить заявку</button>
+    </form>
+
+    <p style="text-align:center;margin-top:18px;color:var(--muted);font-size:14px">
+      Или напишите напрямую:
+      <a href="mailto:talismenr@gmail.com" style="color:var(--accent)">talismenr@gmail.com</a>
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="contact-box">
+      <div><b>Кирилл Владимирович</b>Руководитель проекта</div>
+      <div><b>Почта для связи и заявок</b><a href="mailto:talismenr@gmail.com">talismenr@gmail.com</a></div>
+    </div>
+    <p style="text-align:center">© 2026 Радар.Мониторинг. Все права защищены.</p>
+  </div>
+</footer>
+
+<script>
+document.querySelector('form').addEventListener('submit', function () {
+  // После отправки FormSubmit покажет страницу-подтверждение
+  this.querySelector('button').textContent = 'Отправляем...';
+});
+</script>
+
+</body>
+</html>
